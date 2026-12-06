@@ -97,6 +97,19 @@ def output_time(keep: list, t: float) -> float | None:
     return None
 
 
+def boundary_time(keep: list, t: float) -> float:
+    """Like output_time, but a cut time maps to where the cut is in the output (the next kept moment), so
+    a caption that starts or ends inside a cut starts or ends at that cut instead of at 0 or the end."""
+    acc = 0.0
+    for a, b in keep:
+        if t < a:
+            return acc
+        if t <= b:
+            return acc + (t - a)
+        acc += b - a
+    return acc
+
+
 def kept_seconds(keep: list) -> float:
     return sum(b - a for a, b in keep)
 

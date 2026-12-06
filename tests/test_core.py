@@ -48,6 +48,14 @@ class TimelineValidation(unittest.TestCase):
         self.assertIsNone(timeline.output_time(keep, 10))
         self.assertEqual(timeline.output_time(keep, 13), 9)
 
+    def test_boundary_time_puts_cut_times_at_the_cut(self):
+        # CASE-B5.2: a caption starting inside a cut starts at the cut, not at 0 over earlier captions
+        keep = [[0, 8], [12, 20]]
+        self.assertEqual(timeline.boundary_time(keep, 5), 5)
+        self.assertEqual(timeline.boundary_time(keep, 10), 8)
+        self.assertEqual(timeline.boundary_time(keep, 13), 9)
+        self.assertEqual(timeline.boundary_time(keep, 25), 16)
+
 
 def activity_with(changes, seconds=10, fps=10):
     """Masks where each (t0, t1, stage rect) area changes in every sample between t0 and t1."""

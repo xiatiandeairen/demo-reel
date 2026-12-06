@@ -88,10 +88,8 @@ def compose(tl_path: Path, out_path: Path, fade_out: bool = True) -> Path:
         last = "b0"
         n = 1
         for i, c in enumerate(tl.get("captions", [])):
-            s = timeline.output_time(tl["keep"], c["start"])
-            e = timeline.output_time(tl["keep"], c["end"])
-            s = 0.0 if s is None else s
-            e = body if e is None else e
+            s = timeline.boundary_time(tl["keep"], c["start"])
+            e = timeline.boundary_time(tl["keep"], c["end"])
             if e - s < 0.6:
                 continue
             png = tmp / f"cap{i}.png"
