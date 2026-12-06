@@ -16,8 +16,12 @@ say = "Write a short script."
 [[step]]
 type = "reel make demo/reel.toml"
 squeeze = true
-wait = "PASS"
-say = "It records, then checks every file."
+wait = "record ok"
+say = "It records the real run."
+
+[[step]]
+wait = "PASS"                       # types nothing: waits for more of the same run, whose middle is cut
+say = "Then checks every file."
 
 [[step]]
 type = "sed -i '' 's/Count to three/Count up/' demo/scenes/hello.toml"
