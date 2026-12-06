@@ -4,9 +4,9 @@
 
 给 coding agent 用的 skill：把一份简短的剧本变成能发布的产品演示，包括发 X 和 YouTube 用的片子、README 用的 GIF 和视频。命令真实执行，镜头跟着动作走，空等被剪掉，每一步都有字幕，文件符合各平台的限制。代码改了以后，对 agent 说一句话就能重录。
 
-![demo-reel 录的 aq 演示：镜头随打字的窗格推拉，空等被剪掉，每一步有字幕](docs/demo/aq.gif)
+![demo-reel 录自己：一份简短的剧本，reel make 录制并检查；改一句字幕后只重剪、不重录](assets/reel.gif)
 
-<sub>上面这段由 demo-reel 根据 [examples/aq/cli](examples/aq/cli) 生成，里面每次 aq 调用都是真实执行。</sub>
+<sub>上面这段是 demo-reel 根据 [.agents/demo-reel/reel](.agents/demo-reel/reel) 给自己录的，里面每次 reel 调用都是真实执行。多窗格的例子见 [aq 的演示](docs/demo/aq.gif)（[examples/aq/cli](examples/aq/cli)）。</sub>
 
 ## 能得到什么
 

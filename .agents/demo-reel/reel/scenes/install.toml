@@ -1,0 +1,20 @@
+# Installing: a real clone into a throwaway folder and a link into a throwaway skills folder
+# (reset: setup-install.sh), so your own ~/.claude is not touched.
+kind = "terminal"
+reset = "bash scripts/setup-install.sh"
+
+[terminal]
+workdir = "/tmp/reel-self-install"
+init = "export HOME=$REEL_WORK/u; cd $REEL_WORK"
+
+[[step]]
+type = "git clone https://github.com/xiatiandeairen/demo-reel ~/demo-reel"
+squeeze = true
+wait = "Resolving deltas.*done"
+say = "Install it as a skill."
+hold = 0.3
+
+[[step]]
+type = "ln -s ~/demo-reel/skill ~/.claude/skills/demo-reel && ls ~/.claude/skills"
+wait = 'skills\s*\ndemo-reel'
+hold = 1.5

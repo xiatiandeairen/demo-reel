@@ -1,0 +1,31 @@
+# demo-reel records a tiny script from scratch, then a one-caption edit is re-cut without recording.
+# Both reel make runs are real (scripts/env.sh wraps reel only to log each run's time and output).
+kind = "terminal"
+reset = "bash scripts/setup-make.sh"
+
+[terminal]
+workdir = "/tmp/reel-self-make"
+init = "source $REEL_WORK/env.sh"
+keep_files = ["times.log", "run1.log", "run2.log"]
+
+[[step]]
+type = "cat demo/scenes/hello.toml"
+wait = "Count to three"
+say = "Write a short script."
+
+[[step]]
+type = "reel make demo/reel.toml"
+squeeze = true
+wait = "PASS"
+say = "It records, then checks every file."
+
+[[step]]
+type = "sed -i '' 's/Count to three/Count up/' demo/scenes/hello.toml"
+say = "Change one caption."
+hold = 0.5
+
+[[step]]
+type = "clear; reel make demo/reel.toml"   # clear: the second run's output starts at the top, all on screen
+squeeze = true
+wait = 'reused \(unchanged\)[\s\S]*PASS'
+say = "Only the edit is redone."

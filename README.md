@@ -4,9 +4,9 @@ English · [简体中文](README.zh-CN.md)
 
 A skill for coding agents that turns a short script into polished product demos: the film you post on X and YouTube, the GIF and video for your README. Commands really run, the camera follows the action, waits are cut, every step has a caption, and the files fit each platform. After a change, re-recording is one sentence to your agent.
 
-![aq's demo, recorded by demo-reel: the camera moves to each agent's pane as it types, idle waits are cut, captions explain each step](docs/demo/aq.gif)
+![demo-reel recording itself: a short script, reel make records and checks it, then a one-caption edit is re-cut without recording](assets/reel.gif)
 
-<sub>Produced by demo-reel from [examples/aq/cli](examples/aq/cli). Every aq call in it is real.</sub>
+<sub>demo-reel making this GIF of itself, from [.agents/demo-reel/reel](.agents/demo-reel/reel). Every reel call in it is real. A multi-pane example: [aq's demo](docs/demo/aq.gif) from [examples/aq/cli](examples/aq/cli).</sub>
 
 ## What you get
 

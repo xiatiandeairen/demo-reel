@@ -1,0 +1,29 @@
+# demo-reel's own reel: the stale-demo problem, then demo-reel recording a tiny script from scratch,
+# a one-caption edit that is re-cut without recording, the GIF it made, and how to install.
+# Every reel call on screen is real: scripts/setup-make.sh puts this checkout's bin/reel first on PATH
+# and gives the inner reel its own XDG folders under the demo's working directory.
+lang = "en"
+narrate = true
+accent = ["#4c2a9e", "#c2417a"]
+
+[share]
+scenes = ["result", "problem", "name", "make", "show", "result", "install", "outro"]
+[readme]
+scenes = ["problem", "make", "show", "result", "install"]
+[gif]
+scene = "make"
+
+# The make scene's shell wraps reel (scripts/env.sh): each run's seconds go to times.log and its output
+# to run<N>.log, kept by the scene (keep_files), so these figures come from the recording.
+[card.result]
+lines = ["First take: {first} s", "Caption edit: {second} s · {rerecorded} scenes re-recorded"]
+[card.result.values]
+first = "sed -n 1p {files:make}/times.log"
+second = "sed -n 2p {files:make}/times.log"
+rerecorded = "grep -c 'record ok' {files:make}/run2.log || true"
+
+[card.name]
+lines = ["demo-reel", "Short script in. Polished demo out."]
+
+[card.outro]
+lines = ["Try demo-reel", "github.com/xiatiandeairen/demo-reel"]

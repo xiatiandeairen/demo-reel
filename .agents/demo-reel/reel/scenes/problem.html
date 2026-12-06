@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- The problem: v1.3 ships, the README demo still shows v1.2 and goes grey, and the by-hand loop
+     (re-record, re-cut, re-export) spins up. Plain CSS animations timed from page load, 6.5 s in all. -->
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0e0a17;
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; color: #fff; }
+  .bd { position: absolute; inset: -20%; filter: blur(90px); opacity: .85; background:
+    radial-gradient(40% 50% at 20% 25%, #4c2a9e 0%, transparent 70%),
+    radial-gradient(45% 55% at 85% 70%, #c2417a 0%, transparent 72%); }
+
+  /* The release tag */
+  .tag { position: absolute; left: 260px; top: 200px; padding: 18px 34px; border-radius: 18px;
+    font-size: 44px; font-weight: 800; background: #2bb36b; box-shadow: 0 16px 40px #0006;
+    animation: pop .6s .2s cubic-bezier(.2, .8, .2, 1) both; }
+  .tag small { font-weight: 600; opacity: .85; font-size: 30px; margin-left: 10px; }
+
+  /* The README with its demo */
+  .readme { position: absolute; left: 260px; top: 330px; width: 760px; height: 540px; border-radius: 24px;
+    background: #161b22; border: 3px solid #30363d; box-sizing: border-box; padding: 34px; }
+  .readme h2 { margin: 0 0 22px; font-size: 38px; }
+  .demo { position: relative; height: 380px; border-radius: 14px; background: #0d1117; overflow: hidden;
+    animation: stale 1s 1.6s ease-in both; }
+  .line { height: 22px; margin: 26px 30px 0; border-radius: 11px; background: #3fb950aa; }
+  .line:nth-child(2) { width: 60%; } .line:nth-child(3) { width: 75%; background: #58a6ffaa; } .line:nth-child(4) { width: 40%; }
+  .old { position: absolute; right: 22px; bottom: 18px; font-size: 30px; font-weight: 700; color: #ff7b72;
+    animation: appear .4s 2.2s both; }
+
+  /* The by-hand loop */
+  .loop { position: absolute; left: 1180px; top: 260px; width: 520px; height: 520px; animation: appear .5s 3.2s both; }
+  .ring { position: absolute; inset: 60px; border-radius: 50%; border: 10px dashed #ffffff40;
+    animation: spin 3s 3.2s linear both; }
+  .step { position: absolute; padding: 16px 28px; border-radius: 16px; font-size: 34px; font-weight: 700;
+    background: #c2417a; box-shadow: 0 12px 30px #0006; white-space: nowrap; }
+  .s1 { left: 150px; top: 0; animation: pulse .5s 3.6s both; }
+  .s2 { left: 300px; top: 330px; background: #7a4be0; animation: pulse .5s 4.1s both; }
+  .s3 { left: -10px; top: 330px; background: #e0803a; animation: pulse .5s 4.6s both; }
+  .again { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-size: 46px; font-weight: 800;
+    animation: appear .4s 5.3s both; }
+
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes appear { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
+  @keyframes stale { from { filter: none; } to { filter: grayscale(1) brightness(.55); } }
+  @keyframes spin { from { transform: rotate(0); } to { transform: rotate(540deg); } }
+  @keyframes pulse { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: none; opacity: 1; } }
+</style>
+<div class="bd"></div>
+
+<div class="tag">v1.3 <small>released</small></div>
+<div class="readme">
+  <h2>README.md</h2>
+  <div class="demo"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+    <div class="old">v1.2</div></div>
+</div>
+
+<div class="loop">
+  <div class="ring"></div>
+  <div class="step s1">re-record</div>
+  <div class="step s2">re-cut</div>
+  <div class="step s3">re-export</div>
+  <div class="again">again</div>
+</div>

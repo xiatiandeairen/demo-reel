@@ -1,0 +1,11 @@
+# The problem, drawn (problem.html): the tool ships a new version, the demo in the README goes stale,
+# and the by-hand loop of re-record, re-cut, re-export starts again.
+kind = "animation"
+
+[animation]
+html = "problem.html"
+
+[[step]]
+say = "Your tool changed again."
+[[step]]
+say = "The demo is stale."

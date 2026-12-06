@@ -1,0 +1,11 @@
+# The GIF the make scene just produced, on a README-like page (scripts/setup-show.sh serves it).
+kind = "web"
+reset = "cp /tmp/reel-self-make/my-tool/assets/demo.gif /tmp/reel-self-show/demo.gif"
+
+[web]
+url = "http://127.0.0.1:8778/"
+
+[[step]]
+scroll = "down 200"
+say = "Ready for your README."
+hold = 2.5
