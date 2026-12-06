@@ -149,7 +149,10 @@ def timer_items(steps: list, beats: list, commands: list, scale: float) -> list:
 def squeeze_spans(steps: list, beats: list, commands: list) -> list:
     """Stage spans to cut for steps marked `squeeze = true` (CASE-C3.3): the middle of the step's typed
     command while it runs (a page loading, a device booting), even though the screen moves, keeping
-    SQUEEZE_KEEP after it starts, SQUEEZE_TAIL before it ends, and the step's narration."""
+    SQUEEZE_KEEP after it starts, SQUEEZE_TAIL before it ends, and the narration of this step and of every
+    later step that starts while the command still runs (a step that only waits for more of its output):
+    the cut goes around those sentences, so none of them is cut or loses its caption."""
+    spoken = [(b["start"], b["start"] + 0.2 + b["narration"]) for b in beats if b.get("narration", 0.0) > 0]
     spans = []
     for s, b in zip(steps, beats):
         if not (s.get("squeeze") and s.get("type")):
@@ -159,8 +162,9 @@ def squeeze_spans(steps: list, beats: list, commands: list) -> list:
             continue
         lo = round(max(c["start"] + SQUEEZE_KEEP, b["start"] + 0.2 + b.get("narration", 0.0)), 3)
         hi = round(c["end"] - SQUEEZE_TAIL, 3)
-        if hi - lo >= SQUEEZE_MIN:
-            spans.append((lo, hi))
+        for x, y in cut_spans([[lo, hi]], spoken):
+            if y - x >= SQUEEZE_MIN:
+                spans.append((round(x, 3), round(y, 3)))
     return spans
 
 

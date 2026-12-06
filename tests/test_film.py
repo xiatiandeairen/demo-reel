@@ -82,6 +82,15 @@ class Squeeze(unittest.TestCase):
         # step 1 keeps its narration (until 3.2 s); step 2 runs too briefly; step 3 is not marked
         self.assertEqual(squeeze_spans(steps, beats, cmds), [(3.2, 6.5)])
 
+    # CASE-C3.4
+    def test_cut_goes_around_a_later_steps_narration(self):
+        from reel.planner import squeeze_spans
+        # step 2 types nothing: it waits for more of step 1's output and starts speaking at 20 s, mid-run
+        steps = [{"pane": "a", "type": "reel make", "squeeze": True}, {"pane": "a", "say": "Then checks."}]
+        beats = [{"start": 0.0, "end": 20.0, "narration": 2.0}, {"start": 20.0, "end": 40.0, "narration": 2.5}]
+        cmds = [{"pane": "a", "start": 0.5, "end": 37.0, "cmd": "reel make"}]
+        self.assertEqual(squeeze_spans(steps, beats, cmds), [(2.2, 20.0), (22.7, 35.5)])
+
     # CASE-C3.3
     def test_spans_come_out_of_keep(self):
         from reel.planner import cut_spans
@@ -273,3 +282,4 @@ class FailedScene(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
