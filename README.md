@@ -8,6 +8,10 @@ A skill for coding agents that turns a short script into polished product demos:
 
 <sub>demo-reel making this GIF of itself, from [.agents/demo-reel/reel](.agents/demo-reel/reel). Every reel call in it is real. A multi-pane example: [aq's demo](docs/demo/aq.gif) from [examples/aq/cli](examples/aq/cli).</sub>
 
+The full walkthrough, with narration (44 s):
+
+https://github.com/user-attachments/assets/814a871e-3dc4-4a6b-873f-25e262f78935
+
 ## What you get
 
 | File | For | Content |

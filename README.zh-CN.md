@@ -8,6 +8,10 @@
 
 <sub>上面这段是 demo-reel 根据 [.agents/demo-reel/reel](.agents/demo-reel/reel) 给自己录的，里面每次 reel 调用都是真实执行。多窗格的例子见 [aq 的演示](docs/demo/aq.gif)（[examples/aq/cli](examples/aq/cli)）。</sub>
 
+完整演示，带英文配音（44 秒）：
+
+https://github.com/user-attachments/assets/814a871e-3dc4-4a6b-873f-25e262f78935
+
 ## 能得到什么
 
 | 文件 | 用在哪 | 内容 |
