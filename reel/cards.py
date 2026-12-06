@@ -25,14 +25,21 @@ def chrome() -> str:
 
 
 def _shot(page: str, out: Path, w: int, h: int):
+    """Draws page into out with headless Chrome. On a busy machine (another headless Chrome running, as VHS
+    does while recording) Chrome can write the screenshot and then exit 2 when its teardown watchdog expires;
+    the picture is complete then, so a non-zero exit fails only when this run wrote no picture."""
+    out = Path(out)
+    out.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "card.html"
         src.write_text(page)
-        subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                        "--force-device-scale-factor=1", f"--window-size={w},{h}",
-                        "--default-background-color=00000000", f"--user-data-dir={tmp}/profile",
-                        f"--screenshot={out}", src.as_uri()],
-                       check=True, capture_output=True, timeout=60)
+        r = subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                            "--force-device-scale-factor=1", f"--window-size={w},{h}",
+                            "--default-background-color=00000000", f"--user-data-dir={tmp}/profile",
+                            f"--screenshot={out}", src.as_uri()],
+                           capture_output=True, text=True, timeout=60)
+    if r.returncode != 0 and not (out.exists() and out.stat().st_size > 0):
+        raise subprocess.CalledProcessError(r.returncode, r.args, r.stdout, r.stderr)
 
 
 def title_card(out: Path, title: str, subtitle: str, accent: list, w=1920, h=1080):

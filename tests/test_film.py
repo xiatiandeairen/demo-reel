@@ -283,3 +283,32 @@ class FailedScene(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+class ChromeShot(unittest.TestCase):
+    # CASE-C5.2: Chrome wrote the picture but exited non-zero (teardown watchdog on a busy machine)
+    def _fake_chrome(self, tmp, writes, code):
+        script = Path(tmp) / "chrome"
+        body = 'for a in "$@"; do case $a in --screenshot=*) printf png > "${a#--screenshot=}";; esac; done\n' if writes else ""
+        script.write_text(f"#!/bin/bash\n{body}exit {code}\n")
+        script.chmod(0o755)
+        return str(script)
+
+    def test_written_picture_counts_despite_exit_2(self):
+        import tempfile
+        from unittest import mock
+        from reel import cards
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cards, "chrome", return_value=self._fake_chrome(tmp, True, 2)):
+            out = Path(tmp) / "cap.png"
+            cards._shot("<p>hi</p>", out, 100, 100)
+            self.assertEqual(out.read_text(), "png")
+
+    def test_no_picture_still_fails(self):
+        import subprocess
+        import tempfile
+        from unittest import mock
+        from reel import cards
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cards, "chrome", return_value=self._fake_chrome(tmp, False, 2)):
+            out = Path(tmp) / "cap.png"
+            out.write_text("stale")  # a picture from an earlier run must not pass for this one
+            with self.assertRaises(subprocess.CalledProcessError):
+                cards._shot("<p>hi</p>", out, 100, 100)
