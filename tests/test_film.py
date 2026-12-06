@@ -216,6 +216,17 @@ class Rehearsal(unittest.TestCase):
             self.assertNotEqual(stamp.take(scene, reel), stamp.take({**scene, "step": [{"_narration": 2.1}]}, reel))
 
 
+class TerminalFocus(unittest.TestCase):
+    # A terminal step frames its focus, else the pane it types in, else the whole stage (docs/design.md).
+    def test_a_step_that_types_nothing_shows_the_whole_stage(self):
+        from reel.record_terminal import beat_focus
+        panes = [{"name": "a"}, {"name": "b"}]
+        self.assertEqual(beat_focus({"pane": "b", "type": "ls"}, panes), ["b"])
+        self.assertEqual(beat_focus({"type": "ls"}, panes), ["a"])
+        self.assertEqual(beat_focus({"wait": "ok"}, panes), ["full"])
+        self.assertEqual(beat_focus({"wait": "ok", "focus": ["a", "b"]}, panes), ["a", "b"])
+
+
 class SkipUnchanged(unittest.TestCase):
     # CASE-D5.1: a stage is reused only while it was made from the current inputs and its files are there.
     def test_stage_is_reused_only_when_unchanged(self):

@@ -288,9 +288,11 @@ def keep_files(work: Path, out: Path, names: list) -> None:
 
 
 def beat_focus(step: dict, panes: list) -> list:
-    """What a step's camera frames: its focus, else the pane it types in, else [] (the planner decides)."""
-    focus = step.get("focus", step.get("pane", panes[0]["name"]) if step.get("type") else None)
-    return [focus] if isinstance(focus, str) else list(focus or [])
+    """What a step's camera frames: its focus, else the pane it types in, else the whole stage. A step that
+    types nothing has nothing new to push in on; framing what changed there zoomed onto the blinking
+    cursor and cut long lines in half (agent-build's install scene, 2026-11-25)."""
+    focus = step.get("focus", step.get("pane", panes[0]["name"]) if step.get("type") else "full")
+    return [focus] if isinstance(focus, str) else list(focus)
 
 
 def workdir(spec: dict) -> Path:
