@@ -22,7 +22,7 @@ English · [简体中文](README.zh-CN.md)
 
 ![demo-reel recording itself: a short script, reel make records and checks it, then a one-caption edit is re-cut without recording](assets/reel.gif)
 
-<sub>demo-reel making this GIF of itself, from [.agents/demo-reel/reel](.agents/demo-reel/reel). Every reel call is real; the middle of each run is cut. A multi-pane example: [aq's demo](docs/demo/aq.gif) from [examples/aq/cli](examples/aq/cli).</sub>
+<sub>demo-reel making this GIF of itself, from [.agents/demo-reel/reel](.agents/demo-reel/reel). Every reel call is real; the middle of each run is cut. A multi-pane example: [aq's demo](assets/aq.gif) from [examples/aq/cli](examples/aq/cli).</sub>
 
 <sub>The full walkthrough, with narration (sound on, 44 s):</sub>
 

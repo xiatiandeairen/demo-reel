@@ -22,7 +22,7 @@
 
 ![demo-reel 录自己：一份简短的剧本，reel make 录制并检查；改一句字幕后只重剪、不重录](assets/reel.gif)
 
-<sub>上面这段是 demo-reel 根据 [.agents/demo-reel/reel](.agents/demo-reel/reel) 给自己录的，每次 reel 调用都是真实执行，每次运行的中段被剪掉。多窗格的例子见 [aq 的演示](docs/demo/aq.gif)（[examples/aq/cli](examples/aq/cli)）。</sub>
+<sub>上面这段是 demo-reel 根据 [.agents/demo-reel/reel](.agents/demo-reel/reel) 给自己录的，每次 reel 调用都是真实执行，每次运行的中段被剪掉。多窗格的例子见 [aq 的演示](assets/aq.gif)（[examples/aq/cli](examples/aq/cli)）。</sub>
 
 <sub>完整演示，带英文配音（请开声音，44 秒）：</sub>
 
