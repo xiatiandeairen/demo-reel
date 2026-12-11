@@ -82,7 +82,7 @@ ln -s ~/demo-reel/skill ~/.claude/skills/demo-reel   # 给 Claude Code 用
 ~/demo-reel/bin/reel make ~/demo-reel/examples/hello/cli/reel.toml
 ```
 
-最后一行录制最小的示例，结尾打印 `PASS`。之后对 agent 说"给这个项目录个 README 用的演示"。它写剧本之前，先和你对齐：语言、风格、GIF 讲哪一件事、场景表、每一句字幕、每个数字从哪来。然后把剧本写进你项目的 `.agents/demo-reel/<名字>/`，准备好演示环境，运行 `reel make`，看联系表审片，最后把文件报给你。
+最后一行录制最小的示例，结尾打印 `PASS`。之后在 Claude Code 里输入 `/demo-reel` 加上你的要求，例如 `/demo-reel 给这个项目录个 README 用的演示`（这个 skill 只在你调用时运行，agent 不会自己启动它）。它写剧本之前，先和你对齐：语言、风格、GIF 讲哪一件事、场景表、每一句字幕、每个数字从哪来。然后把剧本写进你项目的 `.agents/demo-reel/<名字>/`，准备好演示环境，运行 `reel make`，看联系表审片，最后把文件报给你。
 
 ## 用法
 
@@ -127,6 +127,7 @@ PASS
 | `preflight` | 缺工具、工作目录、设备或网页服务 | 按列出的项准备 |
 | `reset` | 场景自己的重置命令出错 | 单独运行它看输出 |
 | `rehearse` / `record` | 演示本身出错：命令非零退出，或等的输出没出现 | 修演示或环境；reel 不会改被演示的项目 |
+| `card` | 结果卡的取值命令出错或没有输出，或进度条引用的场景、计时不存在 | 对照场景保留的文件检查那条命令 |
 | `export` | `assets/<名字>.gif` 已存在且不是 demo-reel 写的 | 移走那个文件，或给剧本换个名字 |
 | 某项检查 `FAIL` | 大小、格式、敏感信息、响度或交付物不是最新 | `sensitive`：看 `leaks/` 里的截图，改演示后 `reel make --rerecord` |
 
@@ -169,13 +170,13 @@ say = "With aq, the same build runs once."
 ## 它会运行什么
 
 - 场景自己的命令：`reset`、准备和收尾脚本，以及每个要打的步骤，在场景的工作目录里运行。
-- 录制：终端用 VHS 和 tmux，手机用 `xcrun simctl` 和 agent-device，网页和动画用 agent-browser，Mac 窗口用 agent-desktop 和 `screencapture`。
+- 录制：终端用 VHS 和 tmux，手机用 `xcrun simctl`、`adb` 和 agent-device，网页和动画用 agent-browser，Mac 窗口用 agent-desktop 和 `screencapture`。
 - 剪辑和检查：ffmpeg 和 ffprobe，headless Google Chrome 画字幕和卡片，一个小的 Swift 文字识别工具（macOS Vision，第一次用时编译进缓存）。
-- 只有 `reel narrate`：通过 ffmpeg 用你的摄像头和麦克风。
+- 只有 `reel narrate`：ffplay 全屏播放成片，ffmpeg 录摄像头，几个小的 Swift 工具（第一次用时编译进缓存）录麦克风、让人脸保持居中，mlx-whisper 转写你说的话，`curl` 下载 RNNoise 模型。
 
 ## 隐私
 
-录制、剪辑、文字识别、配音和转写都在你的 Mac 上完成，不上传任何东西。只有配音相关的安装会联网，且只装一次：uv 从 PyPI 装 `mlx-audio` 和 `misaki`，Kokoro 音色（`reel narrate` 还有 Whisper 模型）从 Hugging Face 下载，`reel narrate` 从 GitHub 下载一个 290 KB 的 RNNoise 降噪模型。不开 `narrate` 的剧本，reel 自己不发网络请求；被演示的命令联不联网由它们自己决定。
+录制、剪辑、文字识别、配音和转写都在你的 Mac 上完成，不上传任何东西。只有配音相关的安装会联网，且只装一次：uv 从 PyPI 装 `mlx-audio` 和 `misaki`（`reel narrate` 还有 `mlx-whisper`），Kokoro 音色（`reel narrate` 还有 Whisper 模型）从 Hugging Face 下载，`reel narrate` 从 GitHub 下载一个 290 KB 的 RNNoise 降噪模型。不开 `narrate` 的剧本，reel 自己不发网络请求；被演示的命令联不联网由它们自己决定。
 
 ## 依赖
 

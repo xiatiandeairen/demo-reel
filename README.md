@@ -82,7 +82,7 @@ ln -s ~/demo-reel/skill ~/.claude/skills/demo-reel   # for Claude Code
 ~/demo-reel/bin/reel make ~/demo-reel/examples/hello/cli/reel.toml
 ```
 
-The last line records the smallest example and ends with `PASS`. Then ask your agent: "record a demo of this project for the README". Before writing anything it agrees with you on the language, the look, the one thing the GIF shows, the scenes, every caption and where each number comes from. It then writes the script into your project under `.agents/demo-reel/<name>/`, prepares the demo environment, runs `reel make`, reviews the contact sheets and reports the files.
+The last line records the smallest example and ends with `PASS`. Then, in Claude Code, type `/demo-reel` with what you want, e.g. `/demo-reel record a demo of this project for the README` (the skill only runs when you call it; agents do not start it on their own). Before writing anything it agrees with you on the language, the look, the one thing the GIF shows, the scenes, every caption and where each number comes from. It then writes the script into your project under `.agents/demo-reel/<name>/`, prepares the demo environment, runs `reel make`, reviews the contact sheets and reports the files.
 
 ## Usage
 
@@ -127,6 +127,7 @@ When it stops, the last lines say `FAIL <stage>`, why, and what to do:
 | `preflight` | A tool, working folder, device or page server is missing | Prepare what is listed |
 | `reset` | The scene's own reset command failed | Run it alone and read its output |
 | `rehearse` / `record` | The demo itself failed: a command exited non-zero or a wait never matched | Fix the demo or its environment; reel never changes the project |
+| `card` | A result card's value command failed or printed nothing, or a bar's scene or timer is missing | Check the command against the scene's kept files |
 | `export` | `assets/<name>.gif` exists and was not written by demo-reel | Move that file or rename the reel |
 | a check `FAIL` | Size, format, sensitive text, loudness or freshness | `sensitive`: see the `leaks/` screenshots, change the demo, `reel make --rerecord` |
 
@@ -169,13 +170,13 @@ The script lives in your project (`.agents/demo-reel/<name>/`) and the GIF goes 
 ## What it runs
 
 - The scene's own commands: `reset`, setup and teardown scripts, and every typed step, in the scene's working folder.
-- Recording: VHS and tmux for terminals, `xcrun simctl` and agent-device for phones, agent-browser for pages and animations, agent-desktop and `screencapture` for Mac windows.
+- Recording: VHS and tmux for terminals, `xcrun simctl`, `adb` and agent-device for phones, agent-browser for pages and animations, agent-desktop and `screencapture` for Mac windows.
 - Editing and checks: ffmpeg and ffprobe, headless Google Chrome for captions and cards, and a small Swift OCR tool (macOS Vision, compiled once into the cache).
-- `reel narrate` only: your camera and microphone, through ffmpeg.
+- `reel narrate` only: ffplay to play the film full screen, ffmpeg for your camera, small Swift tools (compiled once into the cache) for the microphone and for keeping your face centred, mlx-whisper to transcribe what you said, and `curl` for the RNNoise model.
 
 ## Privacy
 
-Recording, editing, OCR, narration and transcription all run on your Mac; nothing is uploaded. The network is used only to install what narration needs, once: uv installs `mlx-audio` and `misaki` from PyPI, the Kokoro voice (and for `reel narrate` the Whisper model) comes from Hugging Face, and `reel narrate` fetches a 290 KB RNNoise model from GitHub. A reel without `narrate` makes no network requests of its own; the demoed commands do whatever they do.
+Recording, editing, OCR, narration and transcription all run on your Mac; nothing is uploaded. The network is used only to install what narration needs, once: uv installs `mlx-audio` and `misaki` (and for `reel narrate` `mlx-whisper`) from PyPI, the Kokoro voice (and for `reel narrate` the Whisper model) comes from Hugging Face, and `reel narrate` fetches a 290 KB RNNoise model from GitHub. A reel without `narrate` makes no network requests of its own; the demoed commands do whatever they do.
 
 ## Requirements
 
