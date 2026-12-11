@@ -1,6 +1,7 @@
 ---
 name: demo-reel
 description: 录产品演示视频和 GIF：终端 CLI、iOS 和 Android（模拟器或真机）上的 App、网页、Mac 窗口，出 X 和 YouTube 用的 mp4、README 用的 GIF 和 mp4。用户说"录个 demo""做个 GIF""给 README 配演示视频""做个介绍片""重录演示"时用。
+disable-model-invocation: true
 ---
 
 # demo-reel
