@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # demo-reel
 
-把和用户对齐过的剧本变成可以发布的成片。命令是本 skill 目录里的 `reel`（指向仓库的 `bin/reel`）。剧本字段的权威说明在 `reel/spec.py` 和各录制器文件开头（`reel/record_terminal.py`、`record_app.py`、`record_web.py`、`record_mac.py`、`record_animation.py`、`record_card.py`）；设计在 `docs/design.md`。
+把和用户对齐过的剧本变成可以发布的成片。命令是本 skill 目录里的 `reel`（指向仓库的 `bin/reel`）。剧本字段的权威说明在 `reel/spec.py` 和各录制器文件开头（`reel/record_terminal.py`、`record_app.py`、`record_web.py`、`record_mac.py`、`record_animation.py`、`record_card.py`）。
 
 分工：你（agent）和用户对齐剧本、写剧本、准备演示环境和设备、审片、收尾；`reel` 负责预检、调用剧本里的 `reset`、预演、驱动演示并录屏、后期、导出、机器检查。上传和发布由用户决定。
 

@@ -1,4 +1,4 @@
-"""Unit cases for delivering: the GIF in the project, stale deliverables (docs/design.md, 导出、检查)."""
+"""Unit cases for delivering: the GIF in the project, stale deliverables."""
 import tempfile
 import unittest
 from pathlib import Path

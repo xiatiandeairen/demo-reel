@@ -1,4 +1,4 @@
-"""Fingerprints: what each stage was made from, so `reel make` redoes only what changed (docs/design.md).
+"""Fingerprints: what each stage was made from, so `reel make` redoes only what changed.
 
 Every stage directory (a scene's take/ and edit/, each cut) holds stamp.json with the digest of its
 inputs. A stage whose stored digest equals the current one is reused; otherwise it and every stage after

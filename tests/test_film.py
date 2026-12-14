@@ -1,4 +1,4 @@
-"""Unit cases for cuts, cards and the stages of a reel (docs/design.md). Run: python3 -m unittest discover tests"""
+"""Unit cases for cuts, cards and the stages of a reel. Run: python3 -m unittest discover tests"""
 import tempfile
 import unittest
 from pathlib import Path
@@ -226,7 +226,7 @@ class Rehearsal(unittest.TestCase):
 
 
 class TerminalFocus(unittest.TestCase):
-    # A terminal step frames its focus, else the pane it types in, else the whole stage (docs/design.md).
+    # A terminal step frames its focus, else the pane it types in, else the whole stage.
     def test_a_step_that_types_nothing_shows_the_whole_stage(self):
         from reel.record_terminal import beat_focus
         panes = [{"name": "a"}, {"name": "b"}]

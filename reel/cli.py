@@ -1,4 +1,4 @@
-"""reel: turn a reel (script) into share.mp4, readme.mp4 and the README GIF (docs/design.md).
+"""reel: turn a reel (script) into share.mp4, readme.mp4 and the README GIF.
 
     reel make <reel.toml> [--rerecord]   preflight → narration → rehearsal → take → edit → cards → cuts
                                          → export → checks → contact sheets; redoes only what changed

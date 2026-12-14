@@ -1,4 +1,4 @@
-"""Preflight: is everything the reel needs ready, before anything runs (docs/design.md).
+"""Preflight: is everything the reel needs ready, before anything runs.
 
 The agent prepares the environment and the devices; this names what is missing in a few seconds, so a
 take never starts half-ready. Each row: (ok, what, detail and how to fix it).

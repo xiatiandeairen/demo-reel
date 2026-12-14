@@ -1,4 +1,4 @@
-"""Cuts: the scenes of one deliverable joined with crossfades, narrated as one (docs/design.md).
+"""Cuts: the scenes of one deliverable joined with crossfades, narrated as one.
 
 Each scene's edit leaves scene.mp4 (silent, no fade-out) and the narration's place in it (timeline.json);
 a cut only reads those, so changing a scene's order or a card needs no new take.

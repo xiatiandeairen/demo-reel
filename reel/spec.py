@@ -1,6 +1,6 @@
 """The script: what to show, scene by scene. Agents write it with the user; people can read it.
 
-One project can hold several reels, one folder each (docs/design.md):
+One project can hold several reels, one folder each:
 
     <project>/.agents/demo-reel/<name>/
       reel.toml          the whole reel: language, look, which scenes each deliverable uses, cards

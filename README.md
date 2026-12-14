@@ -14,7 +14,7 @@ waits are cut and every step has a caption. After a change, re-recording is one 
 
 English · [简体中文](README.zh-CN.md)
 
-[Quick start](#quick-start) · [Usage](#usage) · [What it runs](#what-it-runs) · [Design notes](docs/design.md)
+[Quick start](#quick-start) · [Usage](#usage) · [What it runs](#what-it-runs)
 
 </div>
 
@@ -190,7 +190,7 @@ Run the unit tests before sending a change:
 python3 -m unittest discover -s tests
 ```
 
-Integration cases record for real: `REEL_INTEGRATION=1 python3 -m unittest discover -s tests` (the aq cases need `bin/reel make examples/aq/cli/reel.toml` first). Read [docs/design.md](docs/design.md) for how it works and [docs/cases.md](docs/cases.md) for the cases each change must keep.
+Integration cases record for real: `REEL_INTEGRATION=1 python3 -m unittest discover -s tests` (the aq cases need `bin/reel make examples/aq/cli/reel.toml` first). The cases each change must keep are in [docs/cases.md](docs/cases.md).
 
 ## License
 

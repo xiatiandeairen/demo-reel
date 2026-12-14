@@ -14,7 +14,7 @@
 
 [English](README.md) · 简体中文
 
-[快速开始](#快速开始) · [用法](#用法) · [它会运行什么](#它会运行什么) · [设计文档](docs/design.md)
+[快速开始](#快速开始) · [用法](#用法) · [它会运行什么](#它会运行什么)
 
 </div>
 
@@ -190,7 +190,7 @@ macOS、Python 3.11+、ffmpeg、Google Chrome。终端：vhs、tmux、Homebrew b
 python3 -m unittest discover -s tests
 ```
 
-集成用例会真实录制：`REEL_INTEGRATION=1 python3 -m unittest discover -s tests`（aq 的用例要先运行 `bin/reel make examples/aq/cli/reel.toml`）。设计见 [docs/design.md](docs/design.md)，每次改动要守住的用例见 [docs/cases.md](docs/cases.md)。
+集成用例会真实录制：`REEL_INTEGRATION=1 python3 -m unittest discover -s tests`（aq 的用例要先运行 `bin/reel make examples/aq/cli/reel.toml`）。每次改动要守住的用例见 [docs/cases.md](docs/cases.md)。
 
 ## 许可
 

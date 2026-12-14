@@ -1,4 +1,4 @@
-"""Unit cases for loading a reel (docs/design.md, "项目里的文件"). Run: python3 -m unittest discover tests"""
+"""Unit cases for loading a reel. Run: python3 -m unittest discover tests"""
 import shutil
 import tempfile
 import textwrap

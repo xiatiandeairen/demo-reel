@@ -1,4 +1,4 @@
-"""Unit cases for the app, page and window recorders' own rules (docs/design.md, 各端录制)."""
+"""Unit cases for the app, page and window recorders' own rules."""
 import unittest
 
 from reel import record_app, record_mac, stage

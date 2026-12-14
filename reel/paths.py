@@ -1,4 +1,4 @@
-"""Where reel keeps things, following the XDG base directories (docs/design.md, "流程和存储").
+"""Where reel keeps things, following the XDG base directories.
 
     $XDG_STATE_HOME/demo-reel/<reel>/   scenes/<id>/rehearsal.json, take/, edit/; cuts/<cut>/; presenter/
     $XDG_DATA_HOME/demo-reel/<reel>/    share.mp4, readme.mp4, presenter versions, report.json, sheets, leaks/

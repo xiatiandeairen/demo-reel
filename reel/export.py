@@ -1,4 +1,4 @@
-"""Platform files from the cuts (docs/design.md).
+"""Platform files from the cuts.
 
     share.mp4   X and YouTube: 1920x1080 H.264 High, yuv420p, faststart (X plays it muted, autoplay)
     readme.mp4  the README video: 1280x720 H.264, under GitHub's 10 MB

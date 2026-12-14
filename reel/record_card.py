@@ -1,6 +1,6 @@
 """A card: a few large lines of text, or bar charts, with figures computed from what the scenes logged.
 
-Cards are written in reel.toml (docs/design.md):
+Cards are written in reel.toml:
 
     [card.result]
     lines = ["Builds run: {without} → {with}"]
